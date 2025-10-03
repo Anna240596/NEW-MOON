@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trung Thu Đèn Khổng Minh Kiểu Tangled</title>
+<style>
+body {
+  margin:0; padding:0; overflow:hidden;
+  background: radial-gradient(circle at bottom,#0a0a2a,#000);
+  height:100vh; width:100vw; font-family:Arial,sans-serif; color:white;
+}
+
+/* 🌕 TRĂNG */
+.moon {
+  position:absolute; top:50px; right:80px;
+  width:140px; height:140px;
+  background: radial-gradient(circle at 30% 30%,#fff,#eee 70%);
+  border-radius:50%;
+  box-shadow:0 0 70px #fff,0 0 140px #fff7;
+  animation: moonGlow 6s ease-in-out infinite;
+  z-index:10;
+}
+@keyframes moonGlow{
+  0%,100%{box-shadow:0 0 70px #fff,0 0 140px #fff7;}
+  50%{box-shadow:0 0 90px #fff,0 0 160px #fff9;}
+}
+
+/* ✨ SAO NỀN */
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:0.2;} to{opacity:1;}}
+
+/* 🌠 SAO BĂNG */
+.shooting-star{
+  position:absolute;width:2px;height:2px;background:white;border-radius:50%;
+  opacity:0.8; transform:rotate(45deg); filter:blur(1px);
+  animation:shooting linear infinite;
+}
+@keyframes shooting{
+  0%{transform:translate(0,0) rotate(45deg);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translate(100vw,100vh) rotate(45deg);opacity:0;}
+}
+
+/* 📜 LỜI CHÚC */
+#message{
+  position:absolute; bottom:20px; width:100%; text-align:center;
+  font-size:20px; font-weight:bold; text-shadow:0 0 10px #fff;
+  white-space:pre-line; z-index:5;
+}
+
+/* 🏮 WRAPPER CHO ĐÈN BAY */
+.lantern-wrapper{
+  position:absolute; bottom:-150px; animation:floatUp linear infinite;
+  transform-style:preserve-3d;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0) scale(0.85); opacity:0.8;}
+  25%{transform:translateY(-35vh) translateX(10px) scale(0.95); opacity:0.95;}
+  50%{transform:translateY(-70vh) translateX(-15px) scale(1.05); opacity:1;}
+  75%{transform:translateY(-100vh) translateX(5px) scale(1.1); opacity:0.95;}
+  100%{transform:translateY(-130vh) translateX(0px) scale(1.15); opacity:0;}
+}
+
+/* 🏮 ĐÈN KHỔNG MINH KIỂU TANGLED */
+.lantern-3d{
+  position:relative; width:50px; height:90px; transform-style:preserve-3d;
+  animation:rotateLantern 10s infinite alternate ease-in-out;
+}
+.side{
+  position:absolute; width:50px; height:90px; border-radius:50% 50% 40% 40%;
+  background:linear-gradient(to top,#ffb347,#ff9a3c);
+  box-shadow:0 0 10px rgba(255,180,0,0.5) inset;
+  backface-visibility:hidden;
+}
+.front{transform:rotateY(0deg) translateZ(25px);}
+.back{transform:rotateY(180deg) translateZ(25px);}
+.left{transform:rotateY(-90deg) translateZ(25px);}
+.right{transform:rotateY(90deg) translateZ(25px);}
+.top{transform:rotateX(90deg) translateZ(45px); width:50px; height:50px; border-radius:50%; background:linear-gradient(to top,#ffd47f,#ffb347);}
+.bottom{transform:rotateX(-90deg) translateZ(0px); width:50px; height:50px; border-radius:50%; background:linear-gradient(to top,#ff9a3c,#ff6f3c);}
+
+/* BẤC ĐÈN PHÁT SÁNG */
+.wick{
+  position:absolute; bottom:5px; left:50%; width:12px; height:12px; transform:translateX(-50%);
+  border-radius:50%; background:radial-gradient(circle,#fff,#ffae00);
+  box-shadow:0 0 25px #fff,0 0 50px #ffae00,0 0 60px #ffd700;
+  animation:flicker 1.5s infinite alternate;
+}
+@keyframes flicker{
+  0%{box-shadow:0 0 20px #fff,0 0 40px #ffae00,0 0 50px #ffd700;}
+  50%{box-shadow:0 0 25px #fff,0 0 45px #ffae00,0 0 60px #ffd700;}
+  100%{box-shadow:0 0 20px #fff,0 0 40px #ffae00,0 0 50px #ffd700;}
+}
+
+/* XOAY NHẸ ĐÈN */
+@keyframes rotateLantern{
+  0%{transform:rotateX(0deg) rotateY(0deg);}
+  25%{transform:rotateX(5deg) rotateY(15deg);}
+  50%{transform:rotateX(-5deg) rotateY(30deg);}
+  75%{transform:rotateX(8deg) rotateY(45deg);}
+  100%{transform:rotateX(0deg) rotateY(60deg);}
+}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<div id="message"></div>
+
+<script>
+
+  // --- SAO NỀN ---
+  for(let i=0;i<150;i++){
+    const star=document.createElement("div"); star.className="star";
+    const size=Math.random()*2+1; star.style.width=size+"px"; star.style.height=size+"px";
+    star.style.left=Math.random()*100+"vw"; star.style.top=Math.random()*100+"vh";
+    star.style.animationDuration=(1+Math.random()*2)+"s"; document.body.appendChild(star);
+  }
+
+ // --- ĐÈN KHỔNG MINH KIỂU TANGLED ---
+const numLanterns = 25;
+for (let i = 0; i < numLanterns; i++) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "lantern-wrapper";
+  wrapper.style.left = Math.random() * 100 + "vw";
+  wrapper.style.animationDuration = (12 + Math.random() * 8) + "s";
+  wrapper.style.animationDelay = Math.random() * 10 + "s";
+
+  const lantern = document.createElement("div");
+  lantern.className = "lantern-3d";
+  lantern.style.width = "50px";
+  lantern.style.height = "80px";
+  lantern.style.borderRadius = "40% 40% 50% 50% / 50% 50% 60% 60%"; // bầu dục mềm
+  lantern.style.background = "radial-gradient(circle at 50% 40%, rgba(255,220,130,0.9), rgba(255,130,50,0.6) 70%)";
+  lantern.style.boxShadow = "0 0 20px rgba(255,180,0,0.6), inset 0 0 15px rgba(255,220,150,0.8)";
+  lantern.style.position = "relative";
+  lantern.style.transformStyle = "preserve-3d";
+  lantern.style.animation = "rotateLantern 10s infinite alternate ease-in-out";
+
+  // Bấc đèn phát sáng
+  const wick = document.createElement("div");
+  wick.className = "wick";
+  wick.style.width = "10px";
+  wick.style.height = "10px";
+  wick.style.borderRadius = "50%";
+  wick.style.background = "radial-gradient(circle, #fff, #ffae00)";
+  wick.style.boxShadow = "0 0 20px #fff, 0 0 40px #ffae00, 0 0 50px #ffd700";
+  wick.style.position = "absolute";
+  wick.style.bottom = "5px";
+  wick.style.left = "50%";
+  wick.style.transform = "translateX(-50%)";
+  wick.style.animation = "flicker 1.5s infinite alternate";
+
+  lantern.appendChild(wick);
+  wrapper.appendChild(lantern);
+  document.body.appendChild(wrapper);
+}
+  // --- SAO BĂNG ---
+  function createShootingStar(){
+    const shooting=document.createElement("div"); shooting.className="shooting-star";
+    shooting.style.left=Math.random()*100+"vw"; shooting.style.top=Math.random()*50+"vh";
+    shooting.style.animationDuration=(1+Math.random()*1.5)+"s"; document.body.appendChild(shooting);
+    shooting.addEventListener('animationend',()=>shooting.remove());
+  }
+  setInterval(createShootingStar,800);
+
+  // --- LỜI CHÚC ---
+  const text="中秋佳节愿你花好月圆，心中梦圆，左右逢源，生活一年胜一年，希望你开心，无论跟谁，无论在哪。\n中秋节快乐！愿月圆人团圆，阖家安康、福满人间。";
+  let i=0; const messageEl=document.getElementById("message");
+  function typeWriter(){if(i<text.length){messageEl.textContent+=text.charAt(i); i++; setTimeout(typeWriter,100);}}
+  typeWriter();
+</script>
+</body>
+</html>
